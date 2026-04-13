@@ -45,7 +45,7 @@ $env:OPENAI_API_KEY = "你的密钥"
 # $env:LLM_MODEL = "gpt-4o-mini"
 ```
 
-自行注册可用的低门槛服务（需本人申请 Key，本仓库不提供密钥）：如 [Groq](https://console.groq.com/) 免费额度、本地 [Ollama](https://ollama.com/) + OpenAI 兼容地址等。
+自行注册可用的低门槛服务（需本人申请 Key，本仓库不提供密钥）。
 
 ## 启动应用
 
@@ -60,9 +60,7 @@ streamlit run app.py
 ### 访问地址说明
 
 - **本机**：启动后默认 **[http://localhost:8501](http://localhost:8501)**（或终端里打印的 Local URL）。
-- **局域网其他设备**：可启动时加 `streamlit run app.py --server.address 0.0.0.0`，再用本机 IP 访问（如 `http://192.168.x.x:8501`）。
-- **公网临时隧道**：可自行安装 [ngrok](https://ngrok.com/) 等工具把本机 8501 端口映射为 HTTPS 链接（演示面试常用）。
-- **长期公网托管**：将代码推送到 GitHub，使用 [Streamlit Community Cloud](https://streamlit.io/cloud) 部署（需账号与仓库，数据库需改为可挂载文件或远程库）。
+
 
 ## 文件说明
 
@@ -80,24 +78,8 @@ streamlit run app.py
 | `db_utils.py` | 底层 SQLite 连接、PRAGMA 自省、`validate_select_only` |
 | `ecommerce.sqlite.sql` | 建库与演示数据脚本；用于生成 `ecommerce.db` |
 
-## 推送到 GitHub（开源）
 
-1. 在 GitHub 新建空仓库（不要勾选自动添加 README，避免首次推送冲突）。
-2. 在本项目根目录执行（将 URL 换成你的仓库地址）：
 
-```bash
-git init
-git add .
-git commit -m "Initial commit: AI SQL Agent Streamlit demo"
-git branch -M main
-git remote add origin https://github.com/你的用户名/你的仓库名.git
-git push -u origin main
-```
 
-3. **切勿**将 `.env`、`OPENAI_API_KEY`、个人 `secrets.toml` 提交进仓库；密钥只用环境变量或 Streamlit Secrets 配置。
 
-若远程仓库已有 README/LICENSE，可先 `git pull origin main --allow-unrelated-histories` 再推送，或按 GitHub 页面提示操作。
 
-## 安全说明
-
-本 Demo 仅允许单条 `SELECT` / `WITH ... SELECT`，并对常见 DML/DDL 关键字做拒绝。生产环境请配合权限、审计与参数化策略进一步加固。
