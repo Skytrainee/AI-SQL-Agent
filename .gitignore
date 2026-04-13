@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.env
+.env.local
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/secrets.toml
+
+# 本地 SQLite 数据（用 ecommerce.sqlite.sql 重建；勿提交可能含隐私的 .db）
+*.db
+*.db-journal
+
+# Jupyter / 测试缓存
+.ipynb_checkpoints/
+.pytest_cache/
+.coverage
+htmlcov/
